@@ -1,0 +1,613 @@
+Aqui está uma versão ainda mais profissional do aplicativo, com design refinado, animações suaves, tema escuro premium, microinterações e uma experiência de usuário superior.
+
+```html
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Renda Fácil | Plataforma de Recompensas</title>
+    <!-- Google Fonts + Font Awesome 6 (Free) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0B1120;
+            font-family: 'Inter', sans-serif;
+            color: #F1F5F9;
+            line-height: 1.5;
+            padding: 24px 20px;
+        }
+
+        /* container premium */
+        .app-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* glassmorphism aprimorado */
+        .premium-card {
+            background: rgba(17, 25, 45, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .premium-card:hover {
+            box-shadow: 0 24px 40px -14px rgba(0, 0, 0, 0.6);
+        }
+
+        /* header saldo */
+        .balance-area {
+            background: linear-gradient(135deg, rgba(0, 198, 255, 0.25), rgba(0, 114, 255, 0.2));
+            border-bottom: 1px solid rgba(0, 198, 255, 0.3);
+        }
+
+        .balance-value {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(120deg, #FFFFFF, #90E0EF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+
+        /* barra de progresso elegante */
+        .progress-track {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 100px;
+            height: 10px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, #F9D423, #FF8C42);
+            width: 0%;
+            height: 100%;
+            border-radius: 100px;
+            transition: width 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        /* grade de missões */
+        .missions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .mission-card {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 24px;
+            padding: 1.3rem;
+            transition: all 0.25s;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .mission-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-4px);
+        }
+
+        .reward-chip {
+            background: rgba(249, 212, 35, 0.18);
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #FFE484;
+        }
+
+        /* botões modernos */
+        .btn-gold {
+            background: linear-gradient(105deg, #F9D423, #F4B41A);
+            border: none;
+            color: #0A0F2C;
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 60px;
+            transition: all 0.2s;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .btn-gold:hover {
+            transform: scale(0.97);
+            filter: brightness(1.02);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+        }
+        .btn-outline-light {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 60px;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .btn-outline-light:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.5);
+        }
+        .btn-danger-soft {
+            background: rgba(220, 53, 69, 0.15);
+            border: 1px solid rgba(220, 53, 69, 0.4);
+            color: #FFB3B3;
+        }
+        .btn-danger-soft:hover {
+            background: rgba(220, 53, 69, 0.3);
+            color: white;
+        }
+        button:disabled {
+            opacity: 0.55;
+            transform: none;
+            cursor: not-allowed;
+            filter: grayscale(0.05);
+        }
+
+        /* histórico com scroll bonito */
+        .history-scroll {
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        .history-entry {
+            background: rgba(255,255,255,0.03);
+            border-radius: 18px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid;
+            transition: 0.1s;
+        }
+        .history-earn { border-left-color: #2ecc71; }
+        .history-withdraw { border-left-color: #f39c12; }
+
+        /* toast notifications */
+        .toast-notify {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.95);
+            background: #1E293B;
+            backdrop-filter: blur(12px);
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: white;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: all 0.2s;
+            border: 1px solid rgba(255,215,0,0.4);
+            pointer-events: none;
+        }
+
+        /* responsividade */
+        @media (max-width: 700px) {
+            body { padding: 16px; }
+            .balance-value { font-size: 2.4rem; }
+            .missions-grid { gap: 1rem; }
+        }
+
+        /* animações suaves */
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-in {
+            animation: fadeSlide 0.3s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- CARD PRINCIPAL - SALDO E PROGRESSO -->
+    <div class="premium-card balance-area" style="padding: 1.8rem; margin-bottom: 1.8rem;">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.2rem;">
+            <div>
+                <div style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7;"><i class="fas fa-coins"></i> Saldo disponível</div>
+                <div class="balance-value" id="saldoDisplay">R$ 0,00</div>
+                <div style="margin-top: 8px; font-size: 0.8rem; background: rgba(0,0,0,0.3); display: inline-block; padding: 4px 12px; border-radius: 40px;">
+                    <i class="fas fa-chart-simple"></i> Total ganho: <strong id="totalEarnedSpan">R$ 0,00</strong>
+                </div>
+            </div>
+            <div style="min-width: 200px;">
+                <div style="font-size: 0.8rem; margin-bottom: 8px;"><i class="fas fa-arrow-up"></i> Meta mínima para saque: <strong>R$ 100</strong></div>
+                <div class="progress-track">
+                    <div class="progress-bar" id="progressFill"></div>
+                </div>
+                <div id="remainingMsg" style="font-size: 0.75rem; margin-top: 8px; opacity: 0.8;"></div>
+            </div>
+        </div>
+        <div style="margin-top: 1.5rem; display: flex; justify-content: flex-end;">
+            <button id="btnSacar" class="btn-gold"><i class="fas fa-hand-holding-usd"></i> SACAR AGORA</button>
+        </div>
+    </div>
+
+    <!-- SEÇÃO MISSÕES DIÁRIAS (PROFISSIONAL) -->
+    <div class="premium-card" style="padding: 1.8rem; margin-bottom: 1.8rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 1.2rem;">
+            <h2 style="font-size: 1.5rem; font-weight: 700;"><i class="fas fa-calendar-day"></i> Missões Diárias</h2>
+            <span style="background: rgba(0,0,0,0.5); padding: 4px 12px; border-radius: 40px; font-size: 0.7rem;"><i class="far fa-clock"></i> Reinicia à meia-noite</span>
+        </div>
+        <div class="missions-grid" id="dailyTasksContainer"></div>
+    </div>
+
+    <!-- ÁREA DE BÔNUS EXPRESS E LUCKY TAP -->
+    <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 1.8rem;">
+        <div class="premium-card" style="flex: 1.2; padding: 1.6rem;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+                <i class="fas fa-gift" style="font-size: 1.8rem; color: #F9D423;"></i>
+                <h3 style="font-size: 1.3rem;">Bônus Diário</h3>
+            </div>
+            <p style="font-size: 0.85rem; opacity: 0.8; margin-bottom: 16px;">Resgate R$20 a cada dia — recompensa exclusiva.</p>
+            <button id="dailyBonusBtn" class="btn-outline-light" style="background: #FFB34715; border-color: #FFB347;"><i class="fas fa-calendar-check"></i> Receber Bônus</button>
+            <div id="dailyBonusStatus" style="margin-top: 12px; font-size: 0.7rem;"></div>
+        </div>
+        <div class="premium-card" style="flex: 1; padding: 1.6rem;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+                <i class="fas fa-bolt" style="font-size: 1.8rem; color: #8B5CF6;"></i>
+                <h3 style="font-size: 1.3rem;">Lucky Tap</h3>
+            </div>
+            <p style="font-size: 0.85rem; opacity: 0.8; margin-bottom: 16px;">Toque e ganhe entre R$1 e R$5 a cada 60s.</p>
+            <button id="quickEarnBtn" class="btn-gold" style="background: linear-gradient(95deg,#7C3AED,#A855F7);"><i class="fas fa-hand-peace"></i> Ganhar Agora</button>
+            <div id="quickEarnTimer" style="margin-top: 12px; font-size: 0.7rem;"></div>
+        </div>
+    </div>
+
+    <!-- HISTÓRICO + RESET -->
+    <div class="premium-card" style="padding: 1.8rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem;">
+            <h3 style="font-size: 1.2rem;"><i class="fas fa-history"></i> Movimentações Recentes</h3>
+            <button id="resetDataBtn" class="btn-danger-soft" style="padding: 6px 14px; font-size: 0.7rem;"><i class="fas fa-rotate-left"></i> Redefinir Demo</button>
+        </div>
+        <div id="historyList" class="history-scroll">
+            <div style="text-align: center; opacity: 0.6; padding: 20px;">Nenhuma transação registrada</div>
+        </div>
+    </div>
+    <footer style="text-align: center; margin-top: 2rem; font-size: 0.7rem; opacity: 0.5;">
+        <i class="fas fa-shield-heart"></i> Ambiente simulado • Ganhos fictícios • Saque condicional a partir de R$100
+    </footer>
+</div>
+
+<script>
+    // ======================  STORAGE KEYS  ======================
+    const STORAGE = {
+        BALANCE: 'renda_facil_balance_v2',
+        TOTAL_EARNED: 'renda_facil_totalEarned_v2',
+        TRANSACTIONS: 'renda_facil_transactions_v2',
+        DAILY_TASKS: 'renda_facil_dailyTasks_v2',
+        DAILY_BONUS_DATE: 'renda_facil_dailyBonus_v2',
+        QUICK_EARN_TIMESTAMP: 'renda_facil_quickEarn_v2'
+    };
+
+    // Dados das missões (profissionais)
+    const MISSIONS = [
+        { id: "missao_1", name: "Assistir vídeo explicativo", reward: 5, icon: "fa-play-circle", bgHint: "#00C6FF20" },
+        { id: "missao_2", name: "Responder pesquisa rápida", reward: 8, icon: "fa-square-poll-vertical", bgHint: "#FFB34720" },
+        { id: "missao_3", name: "Testar app parceiro (demo)", reward: 12, icon: "fa-mobile-alt", bgHint: "#A855F720" }
+    ];
+
+    // Estado global
+    let balance = 0;
+    let totalEarned = 0;
+    let transactions = [];
+    let dailyTasksStatus = {};      // { missao_id: "YYYY-MM-DD" }
+    let lastDailyBonusDate = null;
+    let lastQuickEarnTime = 0;
+
+    // DOM elements
+    const saldoEl = document.getElementById('saldoDisplay');
+    const totalEarnedEl = document.getElementById('totalEarnedSpan');
+    const progressFill = document.getElementById('progressFill');
+    const remainingMsgEl = document.getElementById('remainingMsg');
+    const dailyContainer = document.getElementById('dailyTasksContainer');
+    const historyContainer = document.getElementById('historyList');
+    const dailyBonusBtn = document.getElementById('dailyBonusBtn');
+    const dailyBonusStatusSpan = document.getElementById('dailyBonusStatus');
+    const quickEarnBtn = document.getElementById('quickEarnBtn');
+    const quickEarnTimerSpan = document.getElementById('quickEarnTimer');
+    const sacarBtn = document.getElementById('btnSacar');
+    const resetBtn = document.getElementById('resetDataBtn');
+
+    // ==========  Funções auxiliares  ==========
+    function getTodayStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    function showToast(message, type = 'success') {
+        const toast = document.createElement('div');
+        toast.className = 'toast-notify';
+        toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-circle-check' : 'fa-circle-info'}"></i> ${message}`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2500);
+    }
+
+    // persistência completa
+    function persistAll() {
+        localStorage.setItem(STORAGE.BALANCE, balance.toString());
+        localStorage.setItem(STORAGE.TOTAL_EARNED, totalEarned.toString());
+        localStorage.setItem(STORAGE.TRANSACTIONS, JSON.stringify(transactions));
+        localStorage.setItem(STORAGE.DAILY_TASKS, JSON.stringify(dailyTasksStatus));
+        if (lastDailyBonusDate) localStorage.setItem(STORAGE.DAILY_BONUS_DATE, lastDailyBonusDate);
+        else localStorage.removeItem(STORAGE.DAILY_BONUS_DATE);
+        localStorage.setItem(STORAGE.QUICK_EARN_TIMESTAMP, lastQuickEarnTime.toString());
+    }
+
+    function addTransaction(type, amount, description) {
+        const newTx = {
+            id: Date.now() + Math.random(),
+            type: type, // earn / withdraw
+            amount: amount,
+            description: description,
+            timestamp: new Date().toLocaleString('pt-BR', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: 'short' })
+        };
+        transactions.unshift(newTx);
+        if (transactions.length > 40) transactions.pop();
+        persistAll();
+        renderHistory();
+    }
+
+    function updateUI() {
+        saldoEl.innerText = `R$ ${balance.toFixed(2)}`;
+        totalEarnedEl.innerText = `R$ ${totalEarned.toFixed(2)}`;
+        const percent = Math.min(100, (balance / 100) * 100);
+        progressFill.style.width = `${percent}%`;
+        const remaining = Math.max(0, 100 - balance);
+        remainingMsgEl.innerText = remaining <= 0 ? `✅ Saque disponível!` : `💰 Faltam R$ ${remaining.toFixed(2)} para o saque`;
+    }
+
+    function addEarnings(amount, reason) {
+        if (amount <= 0) return false;
+        balance += amount;
+        totalEarned += amount;
+        updateUI();
+        addTransaction('earn', amount, reason);
+        persistAll();
+        return true;
+    }
+
+    // Saque profissional
+    function performWithdraw() {
+        if (balance >= 100) {
+            const saqueAmount = balance;
+            addTransaction('withdraw', saqueAmount, `Saque solicitado - R$ ${saqueAmount.toFixed(2)}`);
+            balance = 0;
+            updateUI();
+            persistAll();
+            showToast(`💸 Saque de R$ ${saqueAmount.toFixed(2)} simulado com sucesso!`, 'success');
+        } else {
+            showToast(`❌ Saldo insuficiente. Mínimo: R$100. Atual: R$ ${balance.toFixed(2)}`, 'error');
+        }
+    }
+
+    // ========== MISSÕES DIÁRIAS ==========
+    function renderMissions() {
+        const today = getTodayStr();
+        dailyContainer.innerHTML = '';
+        for (let mission of MISSIONS) {
+            const lastDone = dailyTasksStatus[mission.id] || null;
+            const isDoneToday = (lastDone === today);
+            const card = document.createElement('div');
+            card.className = 'mission-card';
+            card.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
+                    <i class="fas ${mission.icon}" style="font-size: 2rem; color: #F9D423;"></i>
+                    <div style="flex:1">
+                        <div style="font-weight: 700;">${mission.name}</div>
+                        <div class="reward-chip" style="display: inline-block; margin-top: 6px;"><i class="fas fa-coins"></i> R$ ${mission.reward}</div>
+                    </div>
+                </div>
+                <button id="claim-${mission.id}" class="btn-outline-light" style="width:100%; justify-content: center;" ${isDoneToday ? 'disabled' : ''}>
+                    ${isDoneToday ? '<i class="fas fa-check-circle"></i> Concluída hoje' : '<i class="fas fa-award"></i> Resgatar recompensa'}
+                </button>
+                ${isDoneToday ? '<div style="font-size:0.7rem; margin-top:10px; opacity:0.6;"><i class="far fa-clock"></i> Disponível amanhã</div>' : ''}
+            `;
+            dailyContainer.appendChild(card);
+            const btn = card.querySelector(`#claim-${mission.id}`);
+            if (!isDoneToday && btn) {
+                btn.addEventListener('click', () => claimMission(mission.id, mission.reward, mission.name));
+            }
+        }
+    }
+
+    function claimMission(missionId, reward, missionName) {
+        const today = getTodayStr();
+        if (dailyTasksStatus[missionId] === today) return;
+        addEarnings(reward, `Missão: ${missionName}`);
+        dailyTasksStatus[missionId] = today;
+        persistAll();
+        renderMissions();
+        showToast(`🎉 +R$ ${reward} por completar "${missionName}"!`, 'success');
+    }
+
+    // ========== BÔNUS DIÁRIO ==========
+    function updateDailyBonusUI() {
+        const today = getTodayStr();
+        const available = (lastDailyBonusDate !== today);
+        if (available) {
+            dailyBonusBtn.disabled = false;
+            dailyBonusStatusSpan.innerHTML = `<i class="fas fa-star" style="color:#F9D423;"></i> Pronto para resgate! R$20 garantidos.`;
+            dailyBonusStatusSpan.style.opacity = '1';
+        } else {
+            dailyBonusBtn.disabled = true;
+            dailyBonusStatusSpan.innerHTML = `<i class="fas fa-check-circle"></i> Bônus já resgatado hoje. Retorne amanhã.`;
+            dailyBonusStatusSpan.style.opacity = '0.7';
+        }
+    }
+
+    function claimDailyBonus() {
+        const today = getTodayStr();
+        if (lastDailyBonusDate === today) {
+            showToast(`Você já recebeu o bônus diário de hoje!`, 'error');
+            return;
+        }
+        addEarnings(20, "Bônus Diário Premium");
+        lastDailyBonusDate = today;
+        persistAll();
+        updateDailyBonusUI();
+        showToast(`✨ Bônus diário de R$20 adicionado! ✨`, 'success');
+    }
+
+    // ========== LUCKY TAP (cooldown 60s) ==========
+    function updateQuickEarnUI() {
+        const now = Date.now();
+        const diff = now - lastQuickEarnTime;
+        const cooldown = 60000;
+        if (diff >= cooldown) {
+            quickEarnBtn.disabled = false;
+            quickEarnTimerSpan.innerHTML = `<i class="fas fa-bolt"></i> Disponível! Toque para ganhar recompensa`;
+            quickEarnTimerSpan.style.color = "#A855F7";
+        } else {
+            quickEarnBtn.disabled = true;
+            const rem = Math.ceil((cooldown - diff) / 1000);
+            quickEarnTimerSpan.innerHTML = `<i class="fas fa-hourglass-half"></i> Aguarde ${rem} segundos`;
+            quickEarnTimerSpan.style.color = "#94A3B8";
+        }
+    }
+
+    function performQuickEarn() {
+        const now = Date.now();
+        const cooldown = 60000;
+        if (now - lastQuickEarnTime < cooldown) {
+            showToast(`Aguarde o tempo de recarga do Lucky Tap.`, 'error');
+            return;
+        }
+        const randomValue = Math.floor(Math.random() * 5) + 1; // 1 a 5
+        addEarnings(randomValue, `Lucky Tap: +R$ ${randomValue}`);
+        lastQuickEarnTime = now;
+        persistAll();
+        updateQuickEarnUI();
+        showToast(`🍀 Lucky Tap! Você ganhou R$ ${randomValue}`, 'success');
+    }
+
+    // ========== HISTÓRICO ==========
+    function renderHistory() {
+        if (!historyContainer) return;
+        if (transactions.length === 0) {
+            historyContainer.innerHTML = '<div style="text-align: center; opacity: 0.5; padding: 24px;"><i class="fas fa-receipt"></i> Nenhuma movimentação ainda</div>';
+            return;
+        }
+        historyContainer.innerHTML = '';
+        transactions.slice(0, 15).forEach(tx => {
+            const div = document.createElement('div');
+            div.className = `history-entry ${tx.type === 'earn' ? 'history-earn' : 'history-withdraw'}`;
+            const icon = tx.type === 'earn' ? '<i class="fas fa-arrow-up"></i>' : '<i class="fas fa-arrow-down"></i>';
+            div.innerHTML = `
+                <div style="display: flex; gap: 12px; align-items: center;">
+                    <span style="width: 28px;">${icon}</span>
+                    <div>
+                        <div style="font-weight: 500;">${tx.description}</div>
+                        <small style="opacity:0.6;">${tx.timestamp}</small>
+                    </div>
+                </div>
+                <span style="font-weight: 700; color: ${tx.type === 'earn' ? '#A3E4A3' : '#F9B17A'};">${tx.type === 'earn' ? '+' : '-'} R$ ${tx.amount.toFixed(2)}</span>
+            `;
+            historyContainer.appendChild(div);
+        });
+    }
+
+    // Reset completo dos dados
+    function resetAllData() {
+        if (confirm("⚠️ Isso irá zerar seu saldo, histórico e progresso diário. Deseja continuar?")) {
+            balance = 0;
+            totalEarned = 0;
+            transactions = [];
+            dailyTasksStatus = {};
+            lastDailyBonusDate = null;
+            lastQuickEarnTime = 0;
+            persistAll();
+            // recarregar estado
+            loadFromStorage();
+            updateUI();
+            renderMissions();
+            updateDailyBonusUI();
+            updateQuickEarnUI();
+            renderHistory();
+            showToast("🔄 Todos os dados foram reiniciados.", "info");
+        }
+    }
+
+    // Carregar localStorage
+    function loadFromStorage() {
+        const savedBalance = localStorage.getItem(STORAGE.BALANCE);
+        balance = savedBalance ? parseFloat(savedBalance) : 0;
+        const savedTotal = localStorage.getItem(STORAGE.TOTAL_EARNED);
+        totalEarned = savedTotal ? parseFloat(savedTotal) : 0;
+        const savedTx = localStorage.getItem(STORAGE.TRANSACTIONS);
+        if (savedTx) {
+            try { transactions = JSON.parse(savedTx); } catch(e) { transactions = []; }
+        }
+        const savedDaily = localStorage.getItem(STORAGE.DAILY_TASKS);
+        if (savedDaily) {
+            try { dailyTasksStatus = JSON.parse(savedDaily); } catch(e) { dailyTasksStatus = {}; }
+        } else dailyTasksStatus = {};
+        const savedBonus = localStorage.getItem(STORAGE.DAILY_BONUS_DATE);
+        lastDailyBonusDate = savedBonus ? savedBonus : null;
+        const savedQuick = localStorage.getItem(STORAGE.QUICK_EARN_TIMESTAMP);
+        lastQuickEarnTime = savedQuick ? parseInt(savedQuick) : 0;
+        // garantir que todas as missões tenham pelo menos null
+        for (let m of MISSIONS) {
+            if (!dailyTasksStatus[m.id]) dailyTasksStatus[m.id] = null;
+        }
+    }
+
+    // Sincronização diária (reset de tarefas e bônus quando meia-noite passa)
+    function checkDailyReset() {
+        const today = getTodayStr();
+        let needUpdate = false;
+        for (let m of MISSIONS) {
+            if (dailyTasksStatus[m.id] && dailyTasksStatus[m.id] !== today) {
+                needUpdate = true;
+                break;
+            }
+        }
+        if (lastDailyBonusDate !== today) needUpdate = true;
+        if (needUpdate) {
+            loadFromStorage();   // recarrega possíveis mudanças externas
+            renderMissions();
+            updateDailyBonusUI();
+            updateUI();
+            renderHistory();
+        }
+    }
+
+    // ==========  INIT  ==========
+    function init() {
+        loadFromStorage();
+        updateUI();
+        renderMissions();
+        updateDailyBonusUI();
+        updateQuickEarnUI();
+        renderHistory();
+
+        // event listeners
+        sacarBtn.addEventListener('click', performWithdraw);
+        dailyBonusBtn.addEventListener('click', claimDailyBonus);
+        quickEarnBtn.addEventListener('click', performQuickEarn);
+        resetBtn.addEventListener('click', resetAllData);
+
+        // atualização de cooldown e reset diário
+        setInterval(() => {
+            updateQuickEarnUI();
+            checkDailyReset();
+        }, 1000);
+    }
+
+    init();
+</script>
+</body>
+</html>
+```
